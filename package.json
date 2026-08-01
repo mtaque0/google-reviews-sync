@@ -1,0 +1,11 @@
+{
+  "name": "google-reviews-sync",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scraper/index.js"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}

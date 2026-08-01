@@ -1,1 +1,3 @@
-# google-reviews-sync
+# Google Reviews Sync
+
+Google reviews scrip
