@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  sync:
+  test-playwright:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,11 +17,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run scraper
-        run: npm run sync
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
 
-      - name: Upload JSON
+      - name: Run Playwright test
+        run: node scraper/index.js
+
+      - name: Upload output
         uses: actions/upload-artifact@v4
         with:
-          name: reviews-json
-          path: output/reviews.json
+          name: output
+          path: output

@@ -1,15 +1,30 @@
-const fs = require("fs");
+const { chromium } = require('playwright');
+const fs = require('fs');
 
-const data = {
-    generated: new Date().toISOString(),
-    reviews: []
-};
+(async () => {
 
-fs.mkdirSync("output", { recursive: true });
+    const browser = await chromium.launch({
+        headless: true
+    });
 
-fs.writeFileSync(
-    "output/reviews.json",
-    JSON.stringify(data, null, 2)
-);
+    const page = await browser.newPage({
+        viewport: {
+            width: 1600,
+            height: 900
+        }
+    });
 
-console.log("reviews.json created");
+    await page.goto('https://example.com');
+
+    fs.mkdirSync('output', { recursive: true });
+
+    await page.screenshot({
+        path: 'output/example.png',
+        fullPage: true
+    });
+
+    await browser.close();
+
+    console.log("Screenshot created.");
+
+})();
