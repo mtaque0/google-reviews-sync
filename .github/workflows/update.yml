@@ -4,15 +4,24 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  sync:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Show files
-        run: ls -la
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Test
-        run: echo "Workflow works!"
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run scraper
+        run: npm run sync
+
+      - name: Upload JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviews-json
+          path: output/reviews.json
