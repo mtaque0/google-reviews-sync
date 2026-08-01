@@ -2,7 +2,6 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 
 (async () => {
-
     const browser = await chromium.launch({
         headless: true
     });
@@ -14,17 +13,22 @@ const fs = require('fs');
         }
     });
 
-    await page.goto('https://example.com');
+    await page.goto(
+        'https://www.google.com/maps/search/ITP+AUTO+VITAN',
+        {
+            waitUntil: 'networkidle',
+            timeout: 60000
+        }
+    );
 
     fs.mkdirSync('output', { recursive: true });
 
     await page.screenshot({
-        path: 'output/example.png',
+        path: 'output/google-maps.png',
         fullPage: true
     });
 
+    console.log(await page.title());
+
     await browser.close();
-
-    console.log("Screenshot created.");
-
 })();
